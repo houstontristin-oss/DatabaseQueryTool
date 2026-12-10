@@ -1,109 +1,68 @@
-# Warmup Team Project — Prediction Market Query Tool
+# Warmup — Prediction Market Query Tool
 
-This was a 3 week warmup team project for Software Engineering. I worked with 3 other classmates to create what is a Python-based command-line application that allows users to search and filter prediction-market data using a custom SQL-like query language. Instead of requiring users to interact directly with a database, the application provides a simple interface for writing queries and retrieving relevant market information.
+Warmup is a collaborative Python project that allows users to search prediction-market data through a custom SQL-like query language. The application translates user-written queries into structured conditions, retrieves matching records from Google Cloud Firestore, and displays the results in a command-line interface.
 
-The project combines language parsing, query processing, and cloud database integration to make prediction-market data easier to explore.
+The project brought together language parsing, database integration, and query processing to create a more accessible way to explore prediction-market information.
+
+## My Contributions
+
+My primary responsibility was the Firebase and Firestore side of the project, where I worked on connecting the application to its cloud database and supporting the query-processing workflow.
+
+My contributions included:
+
+- **Firebase and Firestore Setup:** Created the Firebase project and configured the Firestore environment used by the application.
+- **Team Collaboration:** Set up access and invited a teammate to the Firebase project to support shared development.
+- **Query Processing:** Defined the `get_single_query_ids` function to retrieve market IDs matching individual query conditions.
+- **Additional Filtering Support:** Extended `get_single_query_ids` to support `is empty` and `is not empty` conditions.
+- **Parser Development:** Implemented parser functionality to help translate user input into structured queries.
+- **Debugging:** Tested functionality, investigated issues, and helped resolve problems during development.
 
 ## Features
 
-- **Custom Query Language:** Write SQL-like queries to search prediction markets using familiar operators and logical conditions.
-- **Query Parsing:** Uses PyParsing to validate user input and convert queries into a structured representation.
-- **Firestore Integration:** Connects to Google Cloud Firestore to retrieve and filter stored prediction-market records.
-- **Flexible Filtering:** Supports comparisons, text matching, null checks, and logical operators.
-- **Terminal Interface:** Displays matching markets in a readable table, with additional detail available for individual results.
-- **Database Administration:** Includes functionality for importing market data from JSON into Firestore.
+- Custom SQL-like query language for searching prediction markets.
+- Query parsing and validation using PyParsing.
+- Firebase and Google Cloud Firestore integration.
+- Filtering using comparison operators, text matching, and empty-value checks.
+- Command-line interface with formatted search results.
+- JSON-based market data importing and database administration.
 
 ## Technologies
 
 - Python
-- PyParsing
+- Firebase
 - Google Cloud Firestore
+- PyParsing
 - Firebase Admin SDK
 - JSON
 - Tabulate
 
 ## How It Works
 
-The application follows a straightforward query-processing workflow:
+1. Users enter a query through the command-line interface.
+2. The parser validates the query and converts it into a structured representation.
+3. The application processes the query conditions and identifies matching market records.
+4. Firestore retrieves the relevant data.
+5. Results are displayed in a formatted terminal table.
 
-1. **User Input:** The user enters a query through the command-line interface.
-2. **Parsing:** PyParsing analyzes the query, validates its structure, and produces a representation that the application can process.
-3. **Query Processing:** The application interprets the parsed conditions and prepares the appropriate database filters.
-4. **Database Retrieval:** Firestore retrieves matching prediction-market records.
-5. **Results:** Matching records are displayed in the terminal using formatted tables.
+## Collaboration and Development
 
-## Example Queries
+One of the strongest aspects of this project was how the team organized its development process.
 
-The query language supports several comparison and filtering operations.
+We divided into two groups, established clear responsibilities, and maintained communication throughout development. We also created a shared notation document to define our query language and establish how the different components of the application would communicate.
 
-```sql
-volume > 10000
-```
-
-```sql
-probability >= 0.75
-```
-
-```sql
-question ?= "Bitcoin"
-```
-
-```sql
-resolution is null
-```
-
-Queries can also combine conditions using logical operators such as `AND`, `OR`, and `NOT`.
-
-## Project Structure
-
-| File | Purpose |
-|---|---|
-| `main.py` | Command-line interface and application workflow |
-| `parser.py` | Query grammar, validation, and parsing |
-| `firebase.py` | Firestore query and data retrieval functionality |
-| `db.py` | Firebase initialization and database connection |
-| `admin.py` | Database administration and JSON data importing |
-| `bnf.md` | Documentation of the query language grammar |
-| `prediction_markets.json` | Prediction-market sample data |
-
-## Running the Project
-
-The project uses Python 3.14 or later and manages dependencies through `uv`.
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/joeypas/Warmup.git
-cd Warmup
-```
-
-2. Install dependencies:
-
-```bash
-uv sync
-```
-
-3. Configure Firebase credentials.
-
-A Firebase service account JSON file and access to the associated Firestore database are required. Keep service-account credentials private and never commit them to a public repository.
-
-4. Start the application:
-
-```bash
-uv run python main.py
-```
+This helped us divide the workload evenly while allowing each group to develop its portion of the application independently.
 
 ## What I Learned
 
-This project provided practical experience building a custom query language and connecting it to a cloud-hosted database.
+This project gave me practical experience working with cloud databases and integrating separate software components into a shared application.
 
-Key learning experiences included:
+Some of my biggest learning experiences included:
 
-- Designing and implementing a query grammar.
-- Using parsing tools to transform human-readable input into structured data.
-- Processing logical expressions and comparison operators.
-- Connecting Python applications to Firebase and Google Cloud Firestore.
-- Working with JSON data and database records.
-- Separating application logic, parsing, and database functionality into individual modules.
+- Setting up and configuring a Firebase and Firestore environment.
+- Connecting Python applications to cloud-hosted databases.
+- Designing functions to retrieve and filter database records.
+- Implementing query parsing and handling additional filtering conditions.
+- Debugging interactions between independently developed components.
+- Collaborating through shared documentation, communication, and clearly defined responsibilities.
 
-Warmup demonstrates how programming language concepts, data processing, and database integration can come together to build a useful application.
+Warmup strengthened my understanding of how database systems, language parsing, and application logic work together in a collaborative software project.
