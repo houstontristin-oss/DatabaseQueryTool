@@ -1,6 +1,6 @@
-# Warmup — Prediction Market Query Tool
+# Warmup Team Project — Prediction Market Query Tool
 
-Warmup is a Python-based command-line application that allows users to search and filter prediction-market data using a custom SQL-like query language. Instead of requiring users to interact directly with a database, the application provides a simple interface for writing queries and retrieving relevant market information.
+This was a 3 week warmup team project for Software Engineering. I worked with 3 other classmates to create what is a Python-based command-line application that allows users to search and filter prediction-market data using a custom SQL-like query language. Instead of requiring users to interact directly with a database, the application provides a simple interface for writing queries and retrieving relevant market information.
 
 The project combines language parsing, query processing, and cloud database integration to make prediction-market data easier to explore.
 
